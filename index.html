@@ -66,7 +66,7 @@ function render(){
   total+=pages.length;
   html+='<section class="domain"><h2>'+hostNames[host]+'</h2><small>'+pages.length+' pages</small></section><div class="grid">';
   for(const p of pages){
-   const s=p.stats||{};
+   const s=p.stats||{};if(p.trackerVersion)s.version=p.trackerVersion;
    html+='<a class="card" href="'+esc(p.url)+'" target="_blank" rel="noopener"><div class="cardtop"><div><div class="name">'+esc(p.name)+'</div><div class="route">'+esc(p.route)+'</div></div><span class="open">↗</span></div><div class="meta"><div class="metric"><label>Version</label><strong class="version">'+esc(s.version||"—")+'</strong></div><div class="metric"><label>Last update</label><strong>'+esc(dateLabel(s.updated))+'</strong></div><div class="repo">'+esc(p.repo)+'</div></div></a>';
   }
   html+="</div>";
@@ -77,7 +77,7 @@ function render(){
 async function start(){
  try{
   const response=await fetch("./sites.json",{cache:"no-store"});if(!response.ok)throw new Error("Could not load sites.json");
-  allPages=await response.json();render();
+  allPages=await response.json();\n  try{const vr=await fetch("./versions.json",{cache:"no-store"});if(vr.ok){const vm=await vr.json();const own=vm.pages?.find(p=>p.id==="sites-directory");const card=allPages.find(p=>p.id==="sites-directory");if(own&&card)card.trackerVersion=own.version;}}catch{}\n  render();
   let finished=0;
   const queue=[...allPages];
   async function worker(){while(queue.length){const page=queue.shift();try{page.stats=await getPageStats(page);}catch(e){page.stats={version:"—",updated:null,error:e.message};}finished++;document.getElementById("summary").textContent=finished+"/"+allPages.length+" UPDATED";render();}}
