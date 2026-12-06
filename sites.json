@@ -504,5 +504,17 @@
       "viewport"
     ],
     "url": "https://crackpacks.org/viewport/"
+  },
+  {
+    "id": "sites-directory",
+    "name": "Sites Directory",
+    "domain": "ludden.uk",
+    "route": "/sites/",
+    "repo": "cedarparkjacob/cedarparkjacob.github.io",
+    "path": "sites",
+    "paths": [
+      "sites"
+    ],
+    "url": "https://ludden.uk/sites/"
   }
 ]
