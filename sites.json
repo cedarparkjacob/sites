@@ -516,5 +516,16 @@
       "sites"
     ],
     "url": "https://ludden.uk/sites/"
+  },
+  {
+    "name": "Private Upload",
+    "domain": "ludden.uk",
+    "route": "/upload/",
+    "repo": "cedarparkjacob/cedarparkjacob.github.io",
+    "path": "upload",
+    "paths": [
+      "upload"
+    ],
+    "url": "https://ludden.uk/upload/"
   }
 ]
